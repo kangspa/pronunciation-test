@@ -104,6 +104,14 @@ type EncoderPrep = (args: {
   generation_config: unknown;
 }) => Promise<{ encoder_outputs: Tensor }>;
 
+interface DecodedWindow {
+  encoderOutputs: Tensor;
+  prompt: Array<number>;
+  heardIds: Array<number>;
+  heardTimes?: Array<number>;
+  startSeconds: number;
+}
+
 export class WhisperScorer {
   private readonly model: WhisperForConditionalGeneration;
   private readonly tokenizer: PreTrainedTokenizer;
@@ -118,6 +126,10 @@ export class WhisperScorer {
   private readonly utf8 = new TextDecoder('utf-8');
   private readonly featurize: Featurize;
   private readonly timestamps: boolean;
+  // The full-song test transcribes the original, lets the user review the
+  // lyrics, then scores the same audio. Keeping the decoded windows saves that
+  // second encode and decode, about a quarter of the whole analysis.
+  private kept: { audio: Float32Array; language: string; windows: Array<DecodedWindow> } | null = null;
 
   constructor(model: WhisperForConditionalGeneration, tokenizer: PreTrainedTokenizer, featurize: Featurize, timestamps = false) {
     this.model = model;
@@ -203,28 +215,10 @@ export class WhisperScorer {
     return { prompt: ids.slice(0, p), heardIds, heardTimes };
   }
 
-  // Audio of any length; longer than one Whisper window is transcribed piecewise.
-  async transcribe(audio16k: Float32Array, language: string, onChunk?: ChunkProgress): Promise<string> {
-    const parts: Array<string> = [];
+  // Cuts the audio at pauses into Whisper windows, then encodes and freely decodes each one.
+  private async decodeWindows(audio16k: Float32Array, language: string, onChunk?: ChunkProgress) {
     const chunks = splitAtPauses(audio16k, 16_000);
-    for (const [k, [s, e]] of chunks.entries()) {
-      onChunk?.(k, chunks.length);
-      const features = await this.featurize(audio16k.subarray(s, e));
-      const encoderOutputs = await this.encode(features);
-      const { heardIds } = await this.decode(features, encoderOutputs, language, e - s);
-      parts.push(this.tokenizer.decode(heardIds, { skip_special_tokens: true }).trim());
-    }
-    return parts.filter(Boolean).join(' ');
-  }
-
-  // Scores audio of any length against the target text. Beyond one Whisper
-  // window, the audio is cut at pauses and the target is split to match by
-  // aligning it to what was heard in each piece; every piece is then teacher-
-  // forced on its own window.
-  async score(audio16k: Float32Array, targetText: string, language: string, onChunk?: ChunkProgress): Promise<ScoreOutput> {
-    const t0 = performance.now();
-    const chunks = splitAtPauses(audio16k, 16_000);
-    const windows: Array<{ encoderOutputs: Tensor; prompt: Array<number>; heardIds: Array<number>; heardTimes?: Array<number>; startSeconds: number }> = [];
+    const windows: Array<DecodedWindow> = [];
     let encodeMs = 0;
     for (const [k, [s, e]] of chunks.entries()) {
       onChunk?.(k, chunks.length);
@@ -234,6 +228,46 @@ export class WhisperScorer {
       encodeMs += performance.now() - ts;
       windows.push({ encoderOutputs, startSeconds: s / 16_000, ...(await this.decode(features, encoderOutputs, language, e - s)) });
     }
+    return { windows, encodeMs };
+  }
+
+  private heardText(windows: Array<DecodedWindow>): string {
+    return windows
+      .map((w) => this.tokenizer.decode(w.heardIds, { skip_special_tokens: true }).trim())
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  // Audio of any length; longer than one Whisper window is transcribed piecewise.
+  // The decoded windows are kept for one later score() of the same audio.
+  async transcribe(audio16k: Float32Array, language: string, onChunk?: ChunkProgress): Promise<string> {
+    // Drop the previous result first so two sets of encoder outputs are never held at once.
+    this.kept = null;
+    const { windows } = await this.decodeWindows(audio16k, language, onChunk);
+    this.kept = { audio: audio16k, language, windows };
+    return this.heardText(windows);
+  }
+
+  // The windows from the last transcribe(), if it was of exactly this audio
+  // in this language. Free decoding doesn't depend on the target text, so they
+  // can be scored as they are. Handed out once, then released.
+  private takeKept(audio16k: Float32Array, language: string): Array<DecodedWindow> | null {
+    const kept = this.kept;
+    if (!kept || kept.language !== language || kept.audio.length !== audio16k.length) return null;
+    for (let i = 0; i < audio16k.length; i++) if (kept.audio[i] !== audio16k[i]) return null;
+    this.kept = null;
+    return kept.windows;
+  }
+
+  // Scores audio of any length against the target text. Beyond one Whisper
+  // window, the audio is cut at pauses and the target is split to match by
+  // aligning it to what was heard in each piece; every piece is then teacher-
+  // forced on its own window.
+  async score(audio16k: Float32Array, targetText: string, language: string, onChunk?: ChunkProgress): Promise<ScoreOutput> {
+    const t0 = performance.now();
+    const reused = this.takeKept(audio16k, language);
+    if (reused) onChunk?.(0, 1);
+    const { windows, encodeMs } = reused ? { windows: reused, encodeMs: 0 } : await this.decodeWindows(audio16k, language, onChunk);
     const t2 = performance.now();
 
     const heard: Array<CharProb> = [];
@@ -259,10 +293,7 @@ export class WhisperScorer {
     const t3 = performance.now();
 
     return {
-      heardText: windows
-        .map((w) => this.tokenizer.decode(w.heardIds, { skip_special_tokens: true }).trim())
-        .filter(Boolean)
-        .join(' '),
+      heardText: this.heardText(windows),
       target,
       heard,
       timings: { encoderMs: encodeMs, decodeMs: t2 - t0 - encodeMs, scoreMs: t3 - t2 },
