@@ -53,7 +53,7 @@ export async function trackPitch(
   const raw = new Float32Array(hz.length);
   for (let i = 0; i < hz.length; i++) {
     const ok = confidence[i] > threshold && hz[i] >= F_MIN && hz[i] <= F_MAX && energy[i] > loud - gateDb;
-    raw[i] = ok ? hzToMidi(hz[i]) : NaN;
+    raw[i] = ok ? hzToMidi(hz[i]) : Number.NaN;
   }
   return { midi: removeBlips(medianSmooth(raw, 2), 4), frameSeconds: FRAME_SECONDS };
 }
@@ -77,7 +77,7 @@ function medianSmooth(x: Float32Array, radius: number): Float32Array {
   const buf: number[] = [];
   for (let i = 0; i < x.length; i++) {
     if (Number.isNaN(x[i])) {
-      out[i] = NaN;
+      out[i] = Number.NaN;
       continue;
     }
     buf.length = 0;
@@ -101,7 +101,7 @@ function removeBlips(x: Float32Array, minFrames: number): Float32Array {
     }
     let j = i;
     while (j < out.length && !Number.isNaN(out[j])) j++;
-    if (j - i < minFrames) out.fill(NaN, i, j);
+    if (j - i < minFrames) out.fill(Number.NaN, i, j);
     i = j;
   }
   return out;

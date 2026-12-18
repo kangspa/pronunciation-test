@@ -198,7 +198,7 @@ export class WhisperScorer {
       const t = (stamps.tolist()[0] as number[]).map(Number);
       // One time per sequence token; if the prompt is left out, align from the end.
       const shift = t.length >= ids.length ? 0 : ids.length - t.length;
-      heardTimes = heardIds.map((_, k) => t[p + k - shift] ?? NaN);
+      heardTimes = heardIds.map((_, k) => t[p + k - shift] ?? Number.NaN);
     }
     return { prompt: ids.slice(0, p), heardIds, heardTimes };
   }

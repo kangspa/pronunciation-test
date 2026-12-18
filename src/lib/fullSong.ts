@@ -90,7 +90,7 @@ export function decimateTrack(midi: Float32Array, factor: number): Float32Array 
     buf.length = 0;
     for (let i = k * factor; i < Math.min(midi.length, (k + 1) * factor); i++) if (!Number.isNaN(midi[i])) buf.push(midi[i]);
     if (buf.length * 2 < factor) {
-      out[k] = NaN;
+      out[k] = Number.NaN;
       continue;
     }
     buf.sort((a, b) => a - b);

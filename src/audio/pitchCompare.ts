@@ -207,7 +207,7 @@ function compareAt(ref: PitchTrack, user: PitchTrack, shift: number, coarse: num
     matches[i].push(shifted[j]);
     matchedAt[i].push(j);
   }
-  const alignedUser = new Float32Array(r.length).fill(NaN);
+  const alignedUser = new Float32Array(r.length).fill(Number.NaN);
   for (let i = 0; i < r.length; i++) {
     const m = matches[i].sort((a, b) => a - b);
     if (m.length) alignedUser[i] = m[m.length >> 1];
@@ -230,7 +230,7 @@ function compareAt(ref: PitchTrack, user: PitchTrack, shift: number, coarse: num
   let timingAbsSum = 0;
   let timingMatched = 0;
   let timingFrames = 0;
-  const timingErrors = new Float32Array(r.length).fill(NaN);
+  const timingErrors = new Float32Array(r.length).fill(Number.NaN);
   // Least-squares slope of take frame against reference frame = tempo ratio.
   let sx = 0;
   let sy = 0;
@@ -254,7 +254,7 @@ function compareAt(ref: PitchTrack, user: PitchTrack, shift: number, coarse: num
     timingMatched++;
   }
 
-  const frameScores = new Float32Array(r.length).fill(NaN);
+  const frameScores = new Float32Array(r.length).fill(Number.NaN);
   let refVoiced = 0;
   let scoreSum = 0;
   let hits = 0;

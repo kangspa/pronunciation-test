@@ -18,7 +18,7 @@ export function compareCharTimes(ref: Times, take: Times): number[] {
   for (let i = 0; i < n; i++) {
     const a = ref[i];
     const b = take[i];
-    raw.push(a != null && b != null && Number.isFinite(a) && Number.isFinite(b) ? b - a : NaN);
+    raw.push(a != null && b != null && Number.isFinite(a) && Number.isFinite(b) ? b - a : Number.NaN);
   }
   const first = raw.filter((d) => !Number.isNaN(d)).slice(0, ANCHOR_CHARS).sort((a, b) => a - b);
   if (!first.length) return raw;
