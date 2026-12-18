@@ -152,7 +152,11 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
         // Kept in the worker so scoring the original after the lyrics review skips a second decode.
         text = await asrClient.transcribe(origVocals16k.slice(), language, (l, a, b) => progress(`원곡 ${l}`, a, b), true);
       }
-      if (!mounted.current) return;
+      if (!mounted.current) {
+        // The unmount's release reached the worker before this transcribe did.
+        asrClient.release();
+        return;
+      }
       prepared.current = {
         origVocals16k,
         takeVocals16k,
@@ -196,6 +200,9 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
             pronunciation.chars.map((c) => c.heardTime ?? null),
           );
         }
+      } else {
+        // Pitch only: the original is not scored, so nothing will claim the kept decoding.
+        asrClient.release();
       }
 
       progress('음정·박자 비교 중');
