@@ -13,6 +13,18 @@ declare const self: DedicatedWorkerGlobalScope;
 
 env.allowLocalModels = false;
 
+// One ONNX Runtime thread pool serves Whisper, separation and pitch, and it
+// is sized once, before the first session. ORT's default is
+// min(4, ceil(cores / 2)). On a 12-thread desktop, 8 threads made a full song
+// about 18% faster and 12 made it slower again, so leave 4 for the page and
+// the browser, cap at 8, and never go below the default (phones keep theirs).
+// Without cross-origin isolation ORT runs single-threaded whatever is set here.
+const ortWasm = env.backends.onnx.wasm;
+if (ortWasm && self.crossOriginIsolated) {
+  const cores = navigator.hardwareConcurrency || 1;
+  ortWasm.numThreads = Math.max(Math.min(4, Math.ceil(cores / 2)), Math.min(8, cores - 4));
+}
+
 let processor: Processor | null = null;
 let model: WhisperForConditionalGeneration | null = null;
 let scorer: WhisperScorer | null = null;
