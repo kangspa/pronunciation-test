@@ -57,8 +57,8 @@ export function LiveGuide({ lyrics, charTimes, measured, reference, frameSeconds
       <PitchChart reference={reference} frameSeconds={frameSeconds} playheadSeconds={seconds ?? undefined} />
       <p className="muted small">
         {seconds === null
-          ? `녹음을 시작하면 파란 선이 원곡 위치를 따라 움직이고, 지금 불러야 할 가사가 표시돼요.${firstNote > 0 ? ` 원곡 노래는 ${(firstNote * frameSeconds).toFixed(1)}초부터 시작해요.` : ''}`
-          : '파란 선이 지금 원곡이 부르는 위치예요.'}{' '}
+          ? `녹음을 시작하면 흰 세로선이 원곡 위치를 따라 움직이고, 지금 불러야 할 가사가 표시돼요.${firstNote > 0 ? ` 원곡 노래는 ${(firstNote * frameSeconds).toFixed(1)}초부터 시작해요.` : ''}`
+          : '흰 세로선이 지금 원곡이 부르는 위치예요.'}{' '}
         {lyrics &&
           (measured
             ? '가사 위치는 단어 타이밍 모델로 잰 원곡 타이밍이에요.'

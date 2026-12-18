@@ -105,7 +105,7 @@ function LyricsReport({ lyrics, take, full, charTiming }: { lyrics: string; take
         </div>
       )}
       <p className="legend small">
-        글자 색: 원곡 가수만큼 또렷하면 초록, 덜할수록 주황·빨강 · 위 작은 글자는 대신 들린 소리
+        글자 색: 원곡 가수만큼 또렷하면 밝은 아이보리, 덜할수록 회색·주황·분홍 · 위 작은 글자는 대신 들린 소리
         {charTiming && (
           <>
             {' '}

@@ -202,7 +202,8 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -40px -10% 0;
+  /* No horizontal bleed: the glow must never widen the page on a phone. */
+  inset: -40px 0 0;
   background:
     radial-gradient(40% 60% at 15% 30%, color-mix(in srgb, var(--record-pink) 22%, transparent), transparent 70%),
     radial-gradient(35% 55% at 45% 10%, color-mix(in srgb, var(--record-orange) 16%, transparent), transparent 70%);
