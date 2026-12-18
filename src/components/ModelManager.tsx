@@ -137,7 +137,7 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
             {storage.persisted ? (
               <span className="tag tag-ok">영구 저장 허용됨</span>
             ) : (
-              <button className="link-button" onClick={() => void togglePersist()}>
+              <button type="button" className="link-button" onClick={() => void togglePersist()}>
                 브라우저가 자동 삭제하지 않도록 요청
               </button>
             )}
@@ -186,7 +186,7 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
                 {isReady ? (
                   <span className="tag tag-ok">사용 중</span>
                 ) : (
-                  <button
+                  <button type="button"
                     className="button button-primary"
                     onClick={() => onLoad(p.id)}
                     disabled={isLoading || unsupported}
@@ -201,7 +201,7 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
                   </button>
                 )}
                 {info && info.files.length > 0 && (
-                  <button className="button button-danger" onClick={() => void remove(p.id)} disabled={busy !== null}>
+                  <button type="button" className="button button-danger" onClick={() => void remove(p.id)} disabled={busy !== null}>
                     삭제
                   </button>
                 )}
@@ -230,7 +230,7 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
         </div>
         <div className="model-actions">
           {storage && Object.keys(storage.audio).length > 0 && (
-            <button
+            <button type="button"
               className="button button-danger"
               disabled={busy !== null}
               onClick={() => {
@@ -250,7 +250,7 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
           <span className="muted small">
             런타임 등 기타 파일 {formatBytes(storage.otherBytes)}
           </span>
-          <button className="button button-danger" onClick={() => void removeAll()} disabled={busy !== null}>
+          <button type="button" className="button button-danger" onClick={() => void removeAll()} disabled={busy !== null}>
             저장된 파일 모두 삭제
           </button>
         </div>

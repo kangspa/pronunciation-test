@@ -54,7 +54,7 @@ export function TwisterList({ best, modelState }: Props) {
 
       <div className="filter-chips" role="tablist" aria-label="언어">
         {LANGUAGES.map((l) => (
-          <button
+          <button type="button"
             key={l.code}
             role="tab"
             aria-selected={language === l.code}

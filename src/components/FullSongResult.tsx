@@ -48,14 +48,14 @@ function LyricsReport({ lyrics, take, full, charTiming }: { lyrics: string; take
       const cls = `lc tone-${tone(rel[i])} ${timing ? `timing-${timing}` : ''} ${selected === i ? 'selected' : ''}`;
       const onClick = () => setSelected(selected === i ? null : i);
       return isMismatch(c) ? (
-        <button key={p} className={`${cls} miss`} onClick={onClick}>
+        <button type="button" key={p} className={`${cls} miss`} onClick={onClick}>
           <ruby>
             {ch}
             <rt>{c.heard ?? '·'}</rt>
           </ruby>
         </button>
       ) : (
-        <button key={p} className={cls} onClick={onClick}>
+        <button type="button" key={p} className={cls} onClick={onClick}>
           {ch}
         </button>
       );

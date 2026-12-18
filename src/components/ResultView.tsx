@@ -53,7 +53,7 @@ function Mistakes({ mistakes, onSelect }: { mistakes: Array<Mistake>; onSelect: 
         {mistakes.map((m, k) =>
           m.kind === 'char' ? (
             <li key={k}>
-              <button className="mistake" onClick={() => onSelect(m.index)}>
+              <button type="button" className="mistake" onClick={() => onSelect(m.index)}>
                 <span>
                   {m.word.map((ch, p) => (p === m.pos ? <mark key={p}>{ch}</mark> : ch))}
                 </span>
@@ -187,7 +187,7 @@ export function ResultView({
               const timing = charTimingClass(charTiming?.[i]);
               return (
                 <span className="tile-wrap" key={i}>
-                  <button
+                  <button type="button"
                     className={`tile tone-${tone(c.score)} ${selected === i ? 'selected' : ''} ${timing ? `timing-${timing}` : ''}`}
                     onClick={() => setSelected(selected === i ? null : i)}
                     title={`정확도 ${pct(c.accuracy)} · 신뢰도 ${pct(c.confidence)}`}

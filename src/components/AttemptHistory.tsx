@@ -39,7 +39,7 @@ export function AttemptHistory({ attempts, latestId, tag, summary, renderDetail,
             const t = tag?.(a);
             return (
               <li key={a.id} className={isOpen ? 'open' : ''}>
-                <button className="history-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : a.id)}>
+                <button type="button" className="history-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : a.id)}>
                   <span className={`history-score tone-${grade(a.score).tone}`}>{a.score.toFixed(0)}</span>
                   <span className="history-main">
                     <span className="history-meta">
@@ -56,7 +56,7 @@ export function AttemptHistory({ attempts, latestId, tag, summary, renderDetail,
                 {isOpen && (
                   <div className="history-detail">
                     {renderDetail(a)}
-                    <button
+                    <button type="button"
                       className="link-button danger small"
                       onClick={() => {
                         if (window.confirm('이 기록을 삭제할까요?')) onDelete(a);
@@ -72,7 +72,7 @@ export function AttemptHistory({ attempts, latestId, tag, summary, renderDetail,
         </ul>
       )}
       {attempts.length > shown && (
-        <button className="button history-more" onClick={() => setShown((n) => n + PAGE)}>
+        <button type="button" className="button history-more" onClick={() => setShown((n) => n + PAGE)}>
           이전 기록 더 보기 ({attempts.length - shown}개 남음)
         </button>
       )}

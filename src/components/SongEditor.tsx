@@ -243,7 +243,7 @@ export function SongEditor({ modelState, saveModels }: Props) {
                 ))}
               </select>
             </label>
-            <button className="button button-primary" onClick={() => void run()} disabled={working || end - start < 1}>
+            <button type="button" className="button button-primary" onClick={() => void run()} disabled={working || end - start < 1}>
               구간 분석하기
             </button>
           </div>
@@ -299,7 +299,7 @@ export function SongEditor({ modelState, saveModels }: Props) {
           />
           <div className="row">
             {whisperReady && (
-              <button className="button" onClick={() => void retranscribe()}>
+              <button type="button" className="button" onClick={() => void retranscribe()}>
                 가사 다시 인식
               </button>
             )}
@@ -309,7 +309,7 @@ export function SongEditor({ modelState, saveModels }: Props) {
             제목
             <input value={title} onChange={(e) => setTitle(e.target.value)} />
           </label>
-          <button className="button button-primary" onClick={() => void save()}>
+          <button type="button" className="button button-primary" onClick={() => void save()}>
             저장하고 연습하기
           </button>
         </div>

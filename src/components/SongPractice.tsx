@@ -322,7 +322,7 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
           const best = bestOf(song, m.id);
           const bestTiming = song.bestWithTiming?.[m.id];
           return (
-            <button
+            <button type="button"
               key={m.id}
               role="tab"
               aria-selected={mode === m.id}

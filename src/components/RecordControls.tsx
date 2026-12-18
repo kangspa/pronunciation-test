@@ -18,7 +18,7 @@ export function RecordControls({ recording, busy, elapsed, maxSeconds = MAX_SECO
   if (recording) {
     return (
       <div className="recorder">
-        <button className="record-button recording" onClick={onStop} aria-label="녹음 정지">
+        <button type="button" className="record-button recording" onClick={onStop} aria-label="녹음 정지">
           <span className="record-icon stop" />
         </button>
         <div className="rec-info">
@@ -35,7 +35,7 @@ export function RecordControls({ recording, busy, elapsed, maxSeconds = MAX_SECO
   }
   return (
     <div className="recorder">
-      <button className="record-button" onClick={onStart} disabled={busy} aria-label="녹음 시작">
+      <button type="button" className="record-button" onClick={onStart} disabled={busy} aria-label="녹음 시작">
         <span className="record-icon" />
       </button>
       <div className="rec-info">

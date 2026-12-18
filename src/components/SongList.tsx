@@ -84,7 +84,7 @@ export function SongList() {
                   })}
                 </p>
               </a>
-              <button className="link-button danger small" onClick={() => void remove(s)}>
+              <button type="button" className="link-button danger small" onClick={() => void remove(s)}>
                 삭제
               </button>
             </div>

@@ -82,7 +82,7 @@ function DataManager({ onBestReset }: { onBestReset: () => void }) {
             <span>
               <b>연습 기록</b> {data.attempts}개 (발음 {data.twisterAttempts} · 노래 {data.attempts - data.twisterAttempts})
             </span>
-            <button
+            <button type="button"
               className="button button-small danger-outline"
               disabled={busy || data.attempts === 0}
               onClick={() =>
@@ -102,7 +102,7 @@ function DataManager({ onBestReset }: { onBestReset: () => void }) {
               <b>노래 음원</b> {data.songsWithAudio}곡 · {formatBytes(data.songAudioBytes)}
               <span className="muted small"> 원곡 구간·보컬 재생용 파일이에요. 지워도 가사, 원곡 음정, 기록은 남아요.</span>
             </span>
-            <button
+            <button type="button"
               className="button button-small"
               disabled={busy || data.songsWithAudio === 0}
               onClick={() => void run('모든 노래의 음원 파일만 삭제할까요?\n가사, 원곡 음정, 기록은 그대로 남아요.', removeAllSongAudio)}
@@ -114,7 +114,7 @@ function DataManager({ onBestReset }: { onBestReset: () => void }) {
             <span>
               <b>저장한 노래</b> {data.songs}곡
             </span>
-            <button
+            <button type="button"
               className="button button-small danger-outline"
               disabled={busy || data.songs === 0}
               onClick={() => void run('저장한 모든 노래와 노래 연습 기록을 삭제할까요?', deleteAllSongs)}

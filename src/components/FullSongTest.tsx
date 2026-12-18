@@ -262,7 +262,7 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
         {!step.saved && <p className="error">결과를 이 브라우저에 저장하지 못했어요. 이 화면을 닫으면 사라져요.</p>}
         <FullSongResult attempt={step.attempt} />
         <div className="actions">
-          <button className="button" onClick={reset}>
+          <button type="button" className="button" onClick={reset}>
             다른 곡 채점하기
           </button>
           <a className="button" href="#/records">
@@ -362,7 +362,7 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
 
       {step.kind === 'input' && (
         <div className="actions">
-          <button className="button button-primary" disabled={!original || !take} onClick={() => void analyse()}>
+          <button type="button" className="button button-primary" disabled={!original || !take} onClick={() => void analyse()}>
             분석 시작
           </button>
           <span className="muted small">곡 길이와 기기에 따라 몇 분 걸릴 수 있어요. 분석 중에는 화면을 켜 두세요.</span>
@@ -414,10 +414,10 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
           </label>
           {!whisperReady && lyrics.trim() && <p className="muted small">음성 인식 모델을 불러오면 이 가사로 발음도 채점해요.</p>}
           <div className="actions">
-            <button className="button button-primary" onClick={() => void score()}>
+            <button type="button" className="button button-primary" onClick={() => void score()}>
               채점하기
             </button>
-            <button className="button" onClick={reset}>
+            <button type="button" className="button" onClick={reset}>
               처음으로
             </button>
           </div>

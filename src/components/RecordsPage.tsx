@@ -145,7 +145,7 @@ export function RecordsPage() {
             ['song', '노래'],
           ] as Array<[Filter, string]>
         ).map(([f, label]) => (
-          <button key={f} role="tab" aria-selected={filter === f} className={`chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
+          <button type="button" key={f} role="tab" aria-selected={filter === f} className={`chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
             {label}
           </button>
         ))}

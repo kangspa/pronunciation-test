@@ -30,7 +30,7 @@ export function ModelGate({ modelState, selectedModelId, onLoadModel, reason }: 
       <p>{reason}</p>
       <div className="gate-actions">
         {preset && (
-          <button className="button button-primary" onClick={() => onLoadModel(preset.id)}>
+          <button type="button" className="button button-primary" onClick={() => onLoadModel(preset.id)}>
             {preset.label} 불러오기 (약 {preset.sizeMB}MB)
           </button>
         )}

@@ -358,10 +358,10 @@ export function SegmentPicker({ buffer, start, end, maxLength, disabled = false,
       </div>
 
       <div className="transport">
-        <button className="button button-primary play-button" onClick={togglePlay} disabled={disabled} aria-label={playing ? '일시정지' : '재생'}>
+        <button type="button" className="button button-primary play-button" onClick={togglePlay} disabled={disabled} aria-label={playing ? '일시정지' : '재생'}>
           {playing ? '❚❚' : '▶'}
         </button>
-        <button className="button" onClick={() => playSegmentFrom(start)} disabled={disabled}>
+        <button type="button" className="button" onClick={() => playSegmentFrom(start)} disabled={disabled}>
           구간 처음부터
         </button>
         <label className="loop-toggle">
@@ -387,10 +387,10 @@ export function SegmentPicker({ buffer, start, end, maxLength, disabled = false,
           <b>{formatTime(position)}</b> / {formatTime(duration)}
         </span>
         <span className="zoom-toggle" role="group" aria-label="보기">
-          <button className={!zoom ? 'active' : ''} onClick={() => setZoom(false)}>
+          <button type="button" className={!zoom ? 'active' : ''} onClick={() => setZoom(false)}>
             전체
           </button>
-          <button className={zoom ? 'active' : ''} onClick={() => setZoom(true)} disabled={duration <= ZOOM_SECONDS}>
+          <button type="button" className={zoom ? 'active' : ''} onClick={() => setZoom(true)} disabled={duration <= ZOOM_SECONDS}>
             확대
           </button>
         </span>
@@ -401,14 +401,14 @@ export function SegmentPicker({ buffer, start, end, maxLength, disabled = false,
           시작
           <SecondsField value={start} max={duration} disabled={disabled} onCommit={setStart} />초
         </label>
-        <button className="link-button" onClick={() => setStart(position)} disabled={disabled}>
+        <button type="button" className="link-button" onClick={() => setStart(position)} disabled={disabled}>
           현재 위치를 시작으로
         </button>
         <label>
           끝
           <SecondsField value={end} max={duration} disabled={disabled} onCommit={setEnd} />초
         </label>
-        <button className="link-button" onClick={() => setEnd(position)} disabled={disabled}>
+        <button type="button" className="link-button" onClick={() => setEnd(position)} disabled={disabled}>
           현재 위치를 끝으로
         </button>
         <span className={`small ${atLimit ? 'limit-note' : 'muted'}`}>
