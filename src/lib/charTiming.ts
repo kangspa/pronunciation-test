@@ -8,13 +8,13 @@ export const CHAR_TIMING_STRONG_SECONDS = 0.5;
 // starts doesn't count (same idea as the pitch timing's start anchor).
 const ANCHOR_CHARS = 5;
 
-export type Times = (number | null | undefined)[];
+export type Times = Array<number | null | undefined>;
 
 // Signed seconds per target character (+ = take is late), NaN where either
 // side has no time. Both arrays are indexed by target character.
-export function compareCharTimes(ref: Times, take: Times): number[] {
+export function compareCharTimes(ref: Times, take: Times): Array<number> {
   const n = Math.min(ref.length, take.length);
-  const raw: number[] = [];
+  const raw: Array<number> = [];
   for (let i = 0; i < n; i++) {
     const a = ref[i];
     const b = take[i];

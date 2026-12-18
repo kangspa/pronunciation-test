@@ -5,7 +5,7 @@ import type { Attempt } from '../lib/attemptStore';
 // Attempt records of one twister or song, newest first. Saving failures are
 // reported but never block showing the result of the attempt itself.
 export function useAttempts(item: string) {
-  const [attempts, setAttempts] = useState<Attempt[] | null>(null);
+  const [attempts, setAttempts] = useState<Array<Attempt> | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

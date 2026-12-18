@@ -63,8 +63,8 @@ export function piecewisePitchRunner(run: PitchRunner, onPiece?: PieceProgress):
     const n = audio.length;
     if (n <= PITCH_PIECE_SAMPLES * 1.5) return run(audio);
     const count = Math.ceil(n / PITCH_PIECE_SAMPLES);
-    const hz: number[] = [];
-    const confidence: number[] = [];
+    const hz: Array<number> = [];
+    const confidence: Array<number> = [];
     for (let k = 0; k < count; k++) {
       onPiece?.(k, count);
       const coreFrom = k * PITCH_PIECE_SAMPLES;

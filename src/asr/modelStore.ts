@@ -16,7 +16,7 @@ const DTYPE_SUFFIX: Record<string, string> = {
   bnb4: '_bnb4',
 };
 
-export function requiredWeightFiles(preset: ModelPreset): string[] {
+export function requiredWeightFiles(preset: ModelPreset): Array<string> {
   return [
     `onnx/encoder_model${DTYPE_SUFFIX[preset.dtype.encoder_model] ?? ''}.onnx`,
     `onnx/decoder_model_merged${DTYPE_SUFFIX[preset.dtype.decoder_model_merged] ?? ''}.onnx`,
@@ -25,7 +25,7 @@ export function requiredWeightFiles(preset: ModelPreset): string[] {
 
 export interface CachedModelInfo {
   bytes: number;
-  files: string[];
+  files: Array<string>;
   complete: boolean;
 }
 
@@ -43,7 +43,7 @@ export function cacheSupported(): boolean {
   return typeof caches !== 'undefined';
 }
 
-export async function inspectCache(presets: ModelPreset[]): Promise<{
+export async function inspectCache(presets: Array<ModelPreset>): Promise<{
   models: Record<string, CachedModelInfo>;
   otherBytes: number;
   // Set when Cache Storage exists but refuses to open (e.g. self-signed HTTPS).

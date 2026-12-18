@@ -7,10 +7,10 @@ export type AlignOp =
 
 // Weighted Levenshtein over characters. Substitution cost is 1 - similarity,
 // so near-miss syllables (장/정) pair up instead of becoming delete+insert.
-export function alignChars(target: string[], heard: string[]): AlignOp[] {
+export function alignChars(target: Array<string>, heard: Array<string>): Array<AlignOp> {
   const n = target.length;
   const m = heard.length;
-  const cost: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  const cost: Array<Array<number>> = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
   for (let i = 1; i <= n; i++) cost[i][0] = i;
   for (let j = 1; j <= m; j++) cost[0][j] = j;
   for (let i = 1; i <= n; i++) {
@@ -20,7 +20,7 @@ export function alignChars(target: string[], heard: string[]): AlignOp[] {
     }
   }
 
-  const ops: AlignOp[] = [];
+  const ops: Array<AlignOp> = [];
   let i = n;
   let j = m;
   while (i > 0 || j > 0) {

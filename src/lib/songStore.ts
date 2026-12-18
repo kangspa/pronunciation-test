@@ -31,7 +31,7 @@ export interface Song {
   key?: KeySetting;
   // When each lyric character is sung in the original vocals, from a
   // word-timing model; recomputed when the lyrics or the model change.
-  refCharTimes?: { lyrics: string; modelId: string; times: (number | null)[] };
+  refCharTimes?: { lyrics: string; modelId: string; times: Array<number | null> };
 }
 
 export type PracticeMode = 'pronunciation' | 'pitch' | 'total';
@@ -52,8 +52,8 @@ export function withBest(song: Song, mode: PracticeMode, score: number, scoreWit
   return next;
 }
 
-export async function listSongs(): Promise<Song[]> {
-  const all = await tx<Song[]>(SONGS, 'readonly', (t) => t.objectStore(SONGS).getAll() as IDBRequest<Song[]>);
+export async function listSongs(): Promise<Array<Song>> {
+  const all = await tx<Array<Song>>(SONGS, 'readonly', (t) => t.objectStore(SONGS).getAll() as IDBRequest<Array<Song>>);
   return all.sort((a, b) => b.createdAt - a.createdAt);
 }
 

@@ -27,7 +27,7 @@ export interface Attempt {
   // Pitch was measured for display only and is not part of `score`.
   pitchForReference?: boolean;
   // Signed seconds per lyric character versus the original (word-timing model only).
-  charTiming?: number[];
+  charTiming?: Array<number>;
   // Full-song tests (item `fullKey(id)`): everything else the result page needs.
   full?: FullSongInfo;
 }
@@ -54,9 +54,9 @@ export async function addAttempt(attempt: Attempt): Promise<void> {
 }
 
 // Newest first.
-export async function listAttempts(item: string): Promise<Attempt[]> {
-  const all = await tx<Attempt[]>(ATTEMPTS, 'readonly', (t) =>
-    t.objectStore(ATTEMPTS).index('item').getAll(item) as IDBRequest<Attempt[]>,
+export async function listAttempts(item: string): Promise<Array<Attempt>> {
+  const all = await tx<Array<Attempt>>(ATTEMPTS, 'readonly', (t) =>
+    t.objectStore(ATTEMPTS).index('item').getAll(item) as IDBRequest<Array<Attempt>>,
   );
   return all.sort((a, b) => b.createdAt - a.createdAt);
 }
@@ -65,8 +65,8 @@ export function getAttempt(id: string): Promise<Attempt | undefined> {
   return tx<Attempt | undefined>(ATTEMPTS, 'readonly', (t) => t.objectStore(ATTEMPTS).get(id) as IDBRequest<Attempt | undefined>);
 }
 
-export async function listAllAttempts(): Promise<Attempt[]> {
-  const all = await tx<Attempt[]>(ATTEMPTS, 'readonly', (t) => t.objectStore(ATTEMPTS).getAll() as IDBRequest<Attempt[]>);
+export async function listAllAttempts(): Promise<Array<Attempt>> {
+  const all = await tx<Array<Attempt>>(ATTEMPTS, 'readonly', (t) => t.objectStore(ATTEMPTS).getAll() as IDBRequest<Array<Attempt>>);
   return all.sort((a, b) => b.createdAt - a.createdAt);
 }
 

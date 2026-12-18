@@ -9,7 +9,7 @@ export interface Twister {
   reading?: string;
 }
 
-export const TWISTERS: Twister[] = [
+export const TWISTERS: Array<Twister> = [
   { id: 'desk', title: '철수 책상', text: '철수 책상 철 책상', level: 1, language: 'ko' },
   { id: 'chanson', title: '샹송 쇼', text: '신진 샹송 가수의 신춘 샹송 쇼', level: 1, language: 'ko' },
   {

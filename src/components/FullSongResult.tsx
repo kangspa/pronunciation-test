@@ -26,7 +26,7 @@ function tone(score: number) {
 // relative to the original; characters heard as something else show what
 // was heard above them, and with a word-timing model a red/blue underline
 // marks early/late characters.
-function LyricsReport({ lyrics, take, full, charTiming }: { lyrics: string; take: Analysis; full: FullSongInfo; charTiming?: number[] }) {
+function LyricsReport({ lyrics, take, full, charTiming }: { lyrics: string; take: Analysis; full: FullSongInfo; charTiming?: Array<number> }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [onlyIssues, setOnlyIssues] = useState(false);
   const rel = full.relativeChars ?? take.chars.map((c) => c.score);
@@ -35,9 +35,9 @@ function LyricsReport({ lyrics, take, full, charTiming }: { lyrics: string; take
   const misses = take.chars.filter(isMismatch).length;
   const late = charTiming?.filter((d) => charTimingClass(d) !== null).length ?? 0;
 
-  const lineHasIssue = (idx: number[]) => idx.some((i) => isMismatch(take.chars[i]) || charTimingClass(charTiming?.[i]) !== null);
+  const lineHasIssue = (idx: Array<number>) => idx.some((i) => isMismatch(take.chars[i]) || charTimingClass(charTiming?.[i]) !== null);
 
-  const renderLine = (text: string, idx: number[]): ReactNode[] => {
+  const renderLine = (text: string, idx: Array<number>): Array<ReactNode> => {
     let k = 0;
     return Array.from(text).map((ch, p) => {
       if (!isContentChar(ch)) return <span key={p}>{ch}</span>;

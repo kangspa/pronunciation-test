@@ -14,21 +14,21 @@ function tone(score: number) {
 
 type Mistake =
   // A target character heard as another one, or not heard at all (heard = null).
-  | { kind: 'char'; index: number; word: string[]; pos: number; heard: string | null }
+  | { kind: 'char'; index: number; word: Array<string>; pos: number; heard: string | null }
   // A sound heard where the target has nothing, right after word[pos]
   // (which may be mid-word); word = null means before the first character.
-  | { kind: 'extra'; word: string[] | null; pos: number; char: string };
+  | { kind: 'extra'; word: Array<string> | null; pos: number; char: string };
 
-function findMistakes(analysis: Analysis): Mistake[] {
-  const wordOf: { word: string[]; pos: number }[] = [];
+function findMistakes(analysis: Analysis): Array<Mistake> {
+  const wordOf: Array<{ word: Array<string>; pos: number }> = [];
   for (const w of analysis.words) {
     const chars = w.map((c) => c.target);
     chars.forEach((_, pos) => wordOf.push({ word: chars, pos }));
   }
-  const extrasAfter = new Map<number, string[]>();
+  const extrasAfter = new Map<number, Array<string>>();
   for (const ins of analysis.insertions) extrasAfter.set(ins.after, [...(extrasAfter.get(ins.after) ?? []), ins.char]);
 
-  const out: Mistake[] = [];
+  const out: Array<Mistake> = [];
   const pushExtras = (after: number) => {
     for (const char of extrasAfter.get(after) ?? []) {
       out.push(after >= 0 ? { kind: 'extra', ...wordOf[after], char } : { kind: 'extra', word: null, pos: -1, char });
@@ -42,7 +42,7 @@ function findMistakes(analysis: Analysis): Mistake[] {
   return out;
 }
 
-function Mistakes({ mistakes, onSelect }: { mistakes: Mistake[]; onSelect: (index: number) => void }) {
+function Mistakes({ mistakes, onSelect }: { mistakes: Array<Mistake>; onSelect: (index: number) => void }) {
   if (mistakes.length === 0) {
     return <p className="mistakes-none">모든 글자가 원문대로 들렸어요.</p>;
   }
@@ -105,20 +105,20 @@ export function ResultView({
   // false when a surrounding view already shows the pronunciation score.
   showScore?: boolean;
   // Signed seconds per target character versus the original (+ = late); songs with a word-timing model.
-  charTiming?: number[];
+  charTiming?: Array<number>;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const g = grade(analysis.overall);
   const ring = Math.max(0, Math.min(100, analysis.overall));
 
-  const insertionsAfter = new Map<number, string[]>();
+  const insertionsAfter = new Map<number, Array<string>>();
   for (const ins of analysis.insertions) {
     insertionsAfter.set(ins.after, [...(insertionsAfter.get(ins.after) ?? []), ins.char]);
   }
   const mistakes = findMistakes(analysis);
 
   // Index into analysis.chars of each word's first character.
-  const wordStarts: number[] = [];
+  const wordStarts: Array<number> = [];
   let next = 0;
   for (const w of analysis.words) {
     wordStarts.push(next);

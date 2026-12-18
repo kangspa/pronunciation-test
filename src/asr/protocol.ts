@@ -27,7 +27,7 @@ export interface PitchResult {
 }
 
 export type WorkerResponse =
-  | { type: 'progress'; modelId: string; files: FileProgress[] }
+  | { type: 'progress'; modelId: string; files: Array<FileProgress> }
   | { type: 'ready'; modelId: string; device: string }
   | { type: 'load-error'; modelId: string; message: string }
   // Download/compute progress for a request (song analysis models).

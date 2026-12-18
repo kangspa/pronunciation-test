@@ -34,9 +34,9 @@ export interface Analysis {
   overall: number;
   accuracy: number;
   confidence: number;
-  words: CharResult[][];
-  chars: CharResult[];
-  insertions: Insertion[];
+  words: Array<Array<CharResult>>;
+  chars: Array<CharResult>;
+  insertions: Array<Insertion>;
   heardText: string;
 }
 
@@ -52,7 +52,7 @@ export function analyze(targetText: string, output: ScoreOutput): Analysis {
   const heardChars = output.heard.map((c) => c.char);
   const ops = alignChars(targetChars, heardChars);
 
-  const chars: CharResult[] = targetChars.map((target, i) => ({
+  const chars: Array<CharResult> = targetChars.map((target, i) => ({
     target,
     heard: null,
     accuracy: 0,
@@ -60,7 +60,7 @@ export function analyze(targetText: string, output: ScoreOutput): Analysis {
     heardConfidence: null,
     score: 0,
   }));
-  const insertions: Insertion[] = [];
+  const insertions: Array<Insertion> = [];
   let lastTarget = -1;
   for (const op of ops) {
     if (op.kind === 'match') {

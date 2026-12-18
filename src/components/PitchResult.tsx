@@ -59,7 +59,7 @@ export function PitchResult({
             [
               ['absolute', '절대 음정으로 보기'],
               ['relative', '상대 음정으로 보기'],
-            ] as [View, string][]
+            ] as Array<[View, string]>
           ).map(([v, label]) => (
             <button key={v} role="tab" aria-selected={view === v} className={`chip ${view === v ? 'active' : ''}`} onClick={() => setView(v)}>
               {label}

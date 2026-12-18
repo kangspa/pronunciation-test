@@ -72,7 +72,7 @@ export function PitchChart({ playheadSeconds, ...props }: ChartProps) {
 
 const ChartSvg = memo(function ChartSvg({ reference, frameSeconds, user, frameScores, timingErrors, pxPerSecond }: Props) {
   const n = reference.length;
-  const values: number[] = [];
+  const values: Array<number> = [];
   for (const v of reference) if (!Number.isNaN(v)) values.push(v);
   if (user) for (const v of user) if (!Number.isNaN(v)) values.push(v);
 
@@ -130,7 +130,7 @@ const ChartSvg = memo(function ChartSvg({ reference, frameSeconds, user, frameSc
         : [];
 
   // Runs of frames with the same timing class become one rectangle.
-  const timingRuns: { cls: Exclude<TimingClass, null>; from: number; to: number }[] = [];
+  const timingRuns: Array<{ cls: Exclude<TimingClass, null>; from: number; to: number }> = [];
   if (timingErrors) {
     let cur: TimingClass = null;
     let from = 0;

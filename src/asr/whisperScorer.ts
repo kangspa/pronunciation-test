@@ -18,12 +18,12 @@ export interface TargetPiece {
 // monotonic, so pieces are contiguous and cover every content character once.
 export function splitTargetByChunk(
   target: string,
-  heardChars: string[],
-  heardChunk: number[],
+  heardChars: Array<string>,
+  heardChunk: Array<number>,
   chunkCount: number,
-): TargetPiece[] {
+): Array<TargetPiece> {
   const cps = Array.from(target);
-  const contentPos: number[] = [];
+  const contentPos: Array<number> = [];
   cps.forEach((c, i) => {
     if (isContentChar(c)) contentPos.push(i);
   });
@@ -39,7 +39,7 @@ export function splitTargetByChunk(
     prev = assign[i];
   }
 
-  const pieces: TargetPiece[] = [];
+  const pieces: Array<TargetPiece> = [];
   for (let k = 0; k < chunkCount; k++) {
     const first = assign.indexOf(k);
     if (first < 0) {
@@ -67,15 +67,15 @@ export interface CharProb {
 export interface ScoreOutput {
   heardText: string;
   // Probability of each target character given the audio (teacher forcing).
-  target: CharProb[];
+  target: Array<CharProb>;
   // What the model heard, with the probability it assigned to each character.
-  heard: CharProb[];
+  heard: Array<CharProb>;
   timings: { encoderMs: number; decodeMs: number; scoreMs: number };
 }
 
 // GPT-2 byte-level BPE alphabet: maps each token-string char back to its raw byte.
 function buildByteDecoder(): Map<string, number> {
-  const bs: number[] = [];
+  const bs: Array<number> = [];
   for (let i = 33; i <= 126; i++) bs.push(i);
   for (let i = 161; i <= 172; i++) bs.push(i);
   for (let i = 174; i <= 255; i++) bs.push(i);
@@ -109,12 +109,12 @@ export class WhisperScorer {
   private readonly tokenizer: PreTrainedTokenizer;
   private readonly vocabSize: number;
   private readonly eot: number;
-  private readonly tokenBytes: number[][];
+  private readonly tokenBytes: Array<Array<number>>;
   // Tokens that count as real content (not punctuation, whitespace or special).
   private readonly content: Uint8Array;
   // Content tokens grouped by their bytes with leading spaces stripped,
   // so " 공" and "공" count as the same answer.
-  private readonly groupOf: number[][];
+  private readonly groupOf: Array<Array<number>>;
   private readonly utf8 = new TextDecoder('utf-8');
   private readonly featurize: Featurize;
   private readonly timestamps: boolean;
@@ -128,11 +128,11 @@ export class WhisperScorer {
     this.eot = genConfig.eos_token_id;
 
     const vocab = tokenizer.get_vocab() as Map<string, number> | Record<string, number>;
-    const entries: [string, number][] = vocab instanceof Map ? [...vocab] : Object.entries(vocab);
+    const entries: Array<[string, number]> = vocab instanceof Map ? [...vocab] : Object.entries(vocab);
     this.vocabSize = entries.reduce((max, [, id]) => Math.max(max, id), 0) + 1;
 
     const byteDecoder = buildByteDecoder();
-    this.tokenBytes = new Array<number[]>(this.vocabSize).fill([]);
+    this.tokenBytes = new Array<Array<number>>(this.vocabSize).fill([]);
     this.content = new Uint8Array(this.vocabSize);
     const keyOf = new Array<string>(this.vocabSize).fill('');
     for (const [token, id] of entries) {
@@ -147,7 +147,7 @@ export class WhisperScorer {
       this.content[id] = id < this.eot && !punct ? 1 : 0;
     }
 
-    const groups = new Map<string, number[]>();
+    const groups = new Map<string, Array<number>>();
     for (let id = 0; id < this.vocabSize; id++) {
       if (!this.content[id]) continue;
       const g = groups.get(keyOf[id]);
@@ -185,17 +185,17 @@ export class WhisperScorer {
       | Tensor
       | { sequences: Tensor; token_timestamps?: Tensor };
     const sequences = generated instanceof Tensor ? generated : generated.sequences;
-    const ids = (sequences.tolist()[0] as (number | bigint)[]).map(Number);
+    const ids = (sequences.tolist()[0] as Array<number | bigint>).map(Number);
     // Prompt = leading special tokens (<|startoftranscript|><|ko|><|transcribe|><|notimestamps|>).
     let p = 0;
     while (p < ids.length && ids[p] >= this.eot) p++;
-    const heardIds: number[] = [];
+    const heardIds: Array<number> = [];
     for (let i = p; i < ids.length && ids[i] < this.eot; i++) heardIds.push(ids[i]);
 
-    let heardTimes: number[] | undefined;
+    let heardTimes: Array<number> | undefined;
     const stamps = generated instanceof Tensor ? undefined : generated.token_timestamps;
     if (stamps) {
-      const t = (stamps.tolist()[0] as number[]).map(Number);
+      const t = (stamps.tolist()[0] as Array<number>).map(Number);
       // One time per sequence token; if the prompt is left out, align from the end.
       const shift = t.length >= ids.length ? 0 : ids.length - t.length;
       heardTimes = heardIds.map((_, k) => t[p + k - shift] ?? Number.NaN);
@@ -205,7 +205,7 @@ export class WhisperScorer {
 
   // Audio of any length; longer than one Whisper window is transcribed piecewise.
   async transcribe(audio16k: Float32Array, language: string, onChunk?: ChunkProgress): Promise<string> {
-    const parts: string[] = [];
+    const parts: Array<string> = [];
     const chunks = splitAtPauses(audio16k, 16_000);
     for (const [k, [s, e]] of chunks.entries()) {
       onChunk?.(k, chunks.length);
@@ -224,7 +224,7 @@ export class WhisperScorer {
   async score(audio16k: Float32Array, targetText: string, language: string, onChunk?: ChunkProgress): Promise<ScoreOutput> {
     const t0 = performance.now();
     const chunks = splitAtPauses(audio16k, 16_000);
-    const windows: { encoderOutputs: Tensor; prompt: number[]; heardIds: number[]; heardTimes?: number[]; startSeconds: number }[] = [];
+    const windows: Array<{ encoderOutputs: Tensor; prompt: Array<number>; heardIds: Array<number>; heardTimes?: Array<number>; startSeconds: number }> = [];
     let encodeMs = 0;
     for (const [k, [s, e]] of chunks.entries()) {
       onChunk?.(k, chunks.length);
@@ -236,8 +236,8 @@ export class WhisperScorer {
     }
     const t2 = performance.now();
 
-    const heard: CharProb[] = [];
-    const heardChunk: number[] = [];
+    const heard: Array<CharProb> = [];
+    const heardChunk: Array<number> = [];
     for (const [k, w] of windows.entries()) {
       const probs = w.heardIds.length ? await this.tokenProbs(w.encoderOutputs, w.prompt, w.heardIds) : [];
       const times = w.heardTimes?.map((t) => t + w.startSeconds);
@@ -248,7 +248,7 @@ export class WhisperScorer {
     }
 
     const pieces = splitTargetByChunk(targetText.trim(), heard.map((c) => c.char), heardChunk, windows.length);
-    const target: CharProb[] = [];
+    const target: Array<CharProb> = [];
     for (const [k, piece] of pieces.entries()) {
       if (!piece.text) continue;
       const ids = this.tokenizer.encode(' ' + piece.text, { add_special_tokens: false });
@@ -273,7 +273,7 @@ export class WhisperScorer {
   // Probability is renormalised over content tokens and summed over
   // spacing variants, so Whisper's urge to insert commas or spaces between
   // repeated words doesn't read as a pronunciation error.
-  private async tokenProbs(encoderOutputs: Tensor, prompt: number[], tokens: number[]): Promise<number[]> {
+  private async tokenProbs(encoderOutputs: Tensor, prompt: Array<number>, tokens: Array<number>): Promise<Array<number>> {
     const seq = [...prompt, ...tokens];
     const decoderInputIds = new Tensor('int64', BigInt64Array.from(seq.map(BigInt)), [1, seq.length]);
     const out = (await this.model({ encoder_outputs: encoderOutputs, decoder_input_ids: decoderInputIds })) as {
@@ -284,7 +284,7 @@ export class WhisperScorer {
     const data = logits.data as Float32Array;
     const V = Math.min(width, this.vocabSize);
 
-    const probs: number[] = [];
+    const probs: Array<number> = [];
     for (let i = 0; i < tokens.length; i++) {
       const base = (prompt.length - 1 + i) * width;
       let max = -Infinity;
@@ -301,16 +301,16 @@ export class WhisperScorer {
   // Byte-level tokens don't line up with characters: one Hangul syllable can
   // span two tokens, and one token can hold several syllables. A character's
   // probability is the product over the tokens its bytes come from.
-  private charProbs(tokens: number[], probs: number[], times?: number[]): CharProb[] {
-    const bytes: number[] = [];
-    const owner: number[] = [];
+  private charProbs(tokens: Array<number>, probs: Array<number>, times?: Array<number>): Array<CharProb> {
+    const bytes: Array<number> = [];
+    const owner: Array<number> = [];
     tokens.forEach((t, i) => {
       for (const b of this.tokenBytes[t]) {
         bytes.push(b);
         owner.push(i);
       }
     });
-    const chars: CharProb[] = [];
+    const chars: Array<CharProb> = [];
     let i = 0;
     while (i < bytes.length) {
       const b = bytes[i];

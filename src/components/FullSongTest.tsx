@@ -179,8 +179,8 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
     try {
       let pronunciation: Analysis | undefined;
       let refPronunciation: Analysis | undefined;
-      let relative: { overall: number; chars: number[] } | undefined;
-      let charTiming: number[] | undefined;
+      let relative: { overall: number; chars: Array<number> } | undefined;
+      let charTiming: Array<number> | undefined;
       if (finalLyrics && whisperReady) {
         const refOut = await asrClient.score(p.origVocals16k.slice(), finalLyrics, language, (l, a, b) => progress(`원곡 ${l}`, a, b));
         refPronunciation = analyze(finalLyrics, refOut);
@@ -203,7 +203,7 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
       const pitch: PitchComparison = comparePitch({ midi: refMidi, frameSeconds: fs }, { midi: decimateTrack(p.takeMidi, DECIMATE), frameSeconds: fs }, key);
 
       const parts = relative ? [relative.overall, pitch.score] : [pitch.score];
-      const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+      const avg = (xs: Array<number>) => xs.reduce((a, b) => a + b, 0) / xs.length;
       const id = newAttemptId();
       const full: FullSongInfo = {
         title: title.trim() || original.name.replace(/\.[^.]+$/, ''),

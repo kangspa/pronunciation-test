@@ -6,7 +6,7 @@ import { PitchChart } from './PitchChart';
 interface Props {
   lyrics: string;
   // Reference time of every lyric content character, seconds from the segment start.
-  charTimes: (number | null)[];
+  charTimes: Array<number | null>;
   // Whether those times come from a word-timing model (else estimated).
   measured: boolean;
   reference: Float32Array;

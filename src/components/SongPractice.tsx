@@ -38,7 +38,7 @@ type Phase =
   | { kind: 'done'; outcome: Attempt }
   | { kind: 'error'; message: string };
 
-const MODES: { id: PracticeMode; label: string; hint: string }[] = [
+const MODES: Array<{ id: PracticeMode; label: string; hint: string }> = [
   { id: 'pronunciation', label: '발음 평가', hint: '가사를 또박또박 불러 주세요. 음정은 채점하지 않아요.' },
   { id: 'pitch', label: '음정 평가', hint: '원곡 음정에 맞춰 불러 주세요. 가사는 채점하지 않아서 "라라라"로 불러도 돼요.' },
   { id: 'total', label: '종합 평가', hint: '가사와 음정을 모두 원곡처럼 불러 주세요.' },
@@ -129,7 +129,7 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
   // Lyric timing for the live guide: measured by a word-timing model when the
   // song has it for these lyrics, otherwise estimated from the reference pitch.
   const guideTimes = useMemo(() => {
-    if (!song || !ref) return { times: [] as (number | null)[], measured: false };
+    if (!song || !ref) return { times: [] as Array<number | null>, measured: false };
     if (song.refCharTimes?.lyrics === song.lyrics) return { times: song.refCharTimes.times, measured: true };
     return { times: estimateCharTimes(ref, song.frameSeconds, song.lyrics), measured: false };
   }, [song, ref]);
@@ -179,7 +179,7 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
       } catch (error) {
         if (runMode !== 'pronunciation') throw error;
       }
-      let charTiming: number[] | undefined;
+      let charTiming: Array<number> | undefined;
       let songNow = song;
       if (runMode !== 'pitch') {
         setLabel('발음 분석 중');
@@ -431,7 +431,7 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
 }
 
 function songSummary(a: Attempt): string {
-  const parts: string[] = [];
+  const parts: Array<string> = [];
   if (a.scoreWithTiming !== undefined) parts.push(`타이밍 포함 ${a.scoreWithTiming.toFixed(0)}점`);
   if (a.mode === 'pronunciation') return [...parts, pronunciationSummary(a.pronunciation)].join(' · ');
   if (a.pronunciation) parts.push(`발음 ${a.pronunciation.overall.toFixed(0)}`);

@@ -31,7 +31,7 @@ export async function startRecording(): Promise<ActiveRecording> {
 
   let recorder: MediaRecorder;
   let analyser: AnalyserNode;
-  const chunks: Blob[] = [];
+  const chunks: Array<Blob> = [];
   try {
     recorder = new MediaRecorder(stream);
     recorder.ondataavailable = (e) => {

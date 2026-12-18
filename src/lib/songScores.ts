@@ -14,7 +14,7 @@ export function songScores(
 ): { score: number; scoreWithTiming?: number } {
   const parts =
     mode === 'pronunciation' ? [pronunciation!.overall] : mode === 'pitch' ? [pitch!.score] : [pronunciation!.overall, pitch!.score];
-  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const avg = (xs: Array<number>) => xs.reduce((a, b) => a + b, 0) / xs.length;
   const timing = pitch?.timingScore;
   return { score: avg(parts), scoreWithTiming: timing === undefined ? undefined : avg([...parts, timing]) };
 }
@@ -27,7 +27,7 @@ export function timingFormula(mode: PracticeMode): string {
 
 // <select> values for the key used by absolute pitch. Relative pitch needs no
 // setting: it is always scored alongside.
-export const KEY_OPTIONS: { value: string; label: string }[] = [
+export const KEY_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'original', label: '원래 키' },
   ...[1, 2, 3, 4, 5, 6].map((n) => ({ value: `+${n}`, label: `키 +${n} (원곡보다 ${n}반음 높게)` })),
   ...[1, 2, 3, 4, 5, 6].map((n) => ({ value: `-${n}`, label: `키 -${n} (원곡보다 ${n}반음 낮게)` })),
@@ -63,7 +63,7 @@ export function relativeLabel(rel: RelativePitch): string {
 
 // e.g. "평균 0.12초 어긋남 · 원곡보다 8% 느리게".
 export function timingDetail(pitch: PitchComparison): string {
-  const parts: string[] = [];
+  const parts: Array<string> = [];
   if (pitch.timingErrorSeconds !== undefined) parts.push(`평균 ${pitch.timingErrorSeconds.toFixed(2)}초 어긋남`);
   const t = pitch.tempoRatio;
   if (t !== undefined && Math.abs(t - 1) >= 0.03) {

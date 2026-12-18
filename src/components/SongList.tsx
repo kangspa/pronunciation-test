@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { bestOf, deleteSong, listSongs } from '../lib/songStore';
 import type { PracticeMode, Song } from '../lib/songStore';
 
-const BEST_LABELS: [PracticeMode, string][] = [
+const BEST_LABELS: Array<[PracticeMode, string]> = [
   ['pronunciation', '발음'],
   ['pitch', '음정'],
   ['total', '종합'],
@@ -11,7 +11,7 @@ const BEST_LABELS: [PracticeMode, string][] = [
 const fmt = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
 
 export function SongList() {
-  const [songs, setSongs] = useState<Song[] | null>(null);
+  const [songs, setSongs] = useState<Array<Song> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
 

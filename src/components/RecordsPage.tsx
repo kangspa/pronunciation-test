@@ -14,9 +14,9 @@ interface Row {
   kind: 'twister' | 'song';
   title: string;
   href: string;
-  tags: string[];
+  tags: Array<string>;
   // Newest first.
-  attempts: Attempt[];
+  attempts: Array<Attempt>;
 }
 
 const MODE_LABEL: Record<PracticeMode, string> = { pronunciation: '발음', pitch: '음정', total: '종합' };
@@ -26,10 +26,10 @@ const DAY = 24 * 60 * 60 * 1000;
 const when = (ts: number) =>
   new Date(ts).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-function buildRows(attempts: Attempt[], songs: Song[]): Row[] {
-  const byItem = new Map<string, Attempt[]>();
+function buildRows(attempts: Array<Attempt>, songs: Array<Song>): Array<Row> {
+  const byItem = new Map<string, Array<Attempt>>();
   for (const a of attempts) byItem.set(a.item, [...(byItem.get(a.item) ?? []), a]);
-  const rows: Row[] = [];
+  const rows: Array<Row> = [];
   for (const [item, list] of byItem) {
     const [kind, id] = [item.slice(0, 1), item.slice(2)];
     if (kind === 't') {
@@ -71,7 +71,7 @@ function buildRows(attempts: Attempt[], songs: Song[]): Row[] {
 }
 
 // Scores of the last attempts, oldest on the left.
-function Sparkline({ attempts }: { attempts: Attempt[] }) {
+function Sparkline({ attempts }: { attempts: Array<Attempt> }) {
   const pts = attempts.slice(0, 20).reverse();
   if (pts.length < 2) return null;
   const W = 120;
@@ -89,7 +89,7 @@ function Sparkline({ attempts }: { attempts: Attempt[] }) {
 }
 
 export function RecordsPage() {
-  const [data, setData] = useState<{ attempts: Attempt[]; songs: Song[]; loadedAt: number } | null>(null);
+  const [data, setData] = useState<{ attempts: Array<Attempt>; songs: Array<Song>; loadedAt: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -143,7 +143,7 @@ export function RecordsPage() {
             ['all', '전체'],
             ['twister', '발음'],
             ['song', '노래'],
-          ] as [Filter, string][]
+          ] as Array<[Filter, string]>
         ).map(([f, label]) => (
           <button key={f} role="tab" aria-selected={filter === f} className={`chip ${filter === f ? 'active' : ''}`} onClick={() => setFilter(f)}>
             {label}
@@ -194,7 +194,7 @@ export function RecordsPage() {
                     ) : (
                       // Bests come from the attempts themselves, so they always
                       // match the list on the song page.
-                      (['pronunciation', 'pitch', 'total'] as PracticeMode[]).map((m) => {
+                      (['pronunciation', 'pitch', 'total'] as Array<PracticeMode>).map((m) => {
                         const ofMode = r.attempts.filter((a) => a.mode === m);
                         const b = ofMode.length ? Math.max(...ofMode.map((a) => a.score)) : undefined;
                         const timed = ofMode.filter((a) => a.scoreWithTiming !== undefined).map((a) => a.scoreWithTiming!);

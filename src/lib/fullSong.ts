@@ -21,7 +21,7 @@ export interface FullSongInfo {
   refPronunciation?: Analysis;
   // Take's pronunciation relative to the original, 0..100, and per character 0..1.
   relativePronunciation?: number;
-  relativeChars?: number[];
+  relativeChars?: Array<number>;
 }
 
 // .lrc lines look like "[01:23.45]가사"; metadata lines like "[ar:Artist]".
@@ -52,7 +52,7 @@ const SMOOTHING = 0.1;
 // like the original gives 100. Extra sounds count as zero slots, as in the
 // absolute score, but only those beyond the original's own: Whisper hears
 // the same extra syllables in both when the take matches the original.
-export function relativePronunciation(take: Analysis, ref: Analysis): { overall: number; chars: number[] } {
+export function relativePronunciation(take: Analysis, ref: Analysis): { overall: number; chars: Array<number> } {
   const chars = take.chars.map((c, i) => Math.min(1, (c.score + SMOOTHING) / ((ref.chars[i]?.score ?? 1) + SMOOTHING)));
   const n = chars.length + Math.max(0, take.insertions.length - ref.insertions.length);
   return { overall: n ? (chars.reduce((a, b) => a + b, 0) / n) * 100 : 0, chars };
@@ -61,13 +61,13 @@ export function relativePronunciation(take: Analysis, ref: Analysis): { overall:
 export interface LyricsLine {
   text: string;
   // Indices into Analysis.chars for this line's content characters, in order.
-  chars: number[];
+  chars: Array<number>;
 }
 
 // Splits the lyrics into their lines and gives each the analysis characters
 // it owns. Analysis.chars lists the content characters of the whole text in
 // order, so lines simply take them in turn.
-export function lyricsLines(lyrics: string): LyricsLine[] {
+export function lyricsLines(lyrics: string): Array<LyricsLine> {
   let next = 0;
   return lyrics
     .split('\n')
@@ -85,7 +85,7 @@ export function lyricsLines(lyrics: string): LyricsLine[] {
 // whole-song DTW and charts small (a 4-minute track: 15,000 → 5,000 frames).
 export function decimateTrack(midi: Float32Array, factor: number): Float32Array {
   const out = new Float32Array(Math.ceil(midi.length / factor));
-  const buf: number[] = [];
+  const buf: Array<number> = [];
   for (let k = 0; k < out.length; k++) {
     buf.length = 0;
     for (let i = k * factor; i < Math.min(midi.length, (k + 1) * factor); i++) if (!Number.isNaN(midi[i])) buf.push(midi[i]);

@@ -171,7 +171,7 @@ function coarseOffset(r: Float32Array, u: Float32Array, fs: number): number {
 }
 
 function medianOffset(r: Float32Array, aligned: Float32Array): number {
-  const d: number[] = [];
+  const d: Array<number> = [];
   for (let i = 0; i < r.length; i++) if (voiced(r[i]) && voiced(aligned[i])) d.push(aligned[i] - r[i]);
   if (!d.length) return 0;
   d.sort((a, b) => a - b);
@@ -200,8 +200,8 @@ function compareAt(ref: PitchTrack, user: PitchTrack, shift: number, coarse: num
   const path = bandedDtw(r, shifted, center, band);
 
   // Each reference frame takes the median of the user frames the path pairs it with.
-  const matches: number[][] = Array.from({ length: r.length }, () => []);
-  const matchedAt: number[][] = Array.from({ length: r.length }, () => []);
+  const matches: Array<Array<number>> = Array.from({ length: r.length }, () => []);
+  const matchedAt: Array<Array<number>> = Array.from({ length: r.length }, () => []);
   for (const [i, j] of path) {
     if (!voiced(shifted[j])) continue;
     matches[i].push(shifted[j]);
@@ -219,7 +219,7 @@ function compareAt(ref: PitchTrack, user: PitchTrack, shift: number, coarse: num
   // a take that drags show as later and later, rather than early-then-late.
   // Reference frames the user didn't sing score 0.
   const anchorEnd = rFirst + Math.round(ANCHOR_SECONDS / fs);
-  const offsets: number[] = [];
+  const offsets: Array<number> = [];
   for (let i = rFirst; i < Math.min(anchorEnd, r.length); i++) {
     const js = matchedAt[i];
     if (voiced(r[i]) && js.length) offsets.push(js[js.length >> 1] - i);
@@ -323,7 +323,7 @@ function findOffset(r: Float32Array, u: Float32Array, maxLag: number, coarse: nu
 
 // DTW restricted to a band around j = center(i), so the user may drift in
 // tempo but can't be warped onto an unrelated part of the melody.
-function bandedDtw(r: Float32Array, u: Float32Array, center: (i: number) => number, band: number): [number, number][] {
+function bandedDtw(r: Float32Array, u: Float32Array, center: (i: number) => number, band: number): Array<[number, number]> {
   const n = r.length;
   const m = u.length;
   if (n === 0 || m === 0) return [];
@@ -398,7 +398,7 @@ function bandedDtw(r: Float32Array, u: Float32Array, center: (i: number) => numb
     }
   }
   if (endI < 0) return [];
-  const path: [number, number][] = [];
+  const path: Array<[number, number]> = [];
   let i = endI;
   let j = endJ;
   while (i >= 0 && j >= 0) {

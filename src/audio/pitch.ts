@@ -74,7 +74,7 @@ function frameEnergyDb(audio: Float32Array, frames: number): Float32Array {
 
 function medianSmooth(x: Float32Array, radius: number): Float32Array {
   const out = new Float32Array(x.length);
-  const buf: number[] = [];
+  const buf: Array<number> = [];
   for (let i = 0; i < x.length; i++) {
     if (Number.isNaN(x[i])) {
       out[i] = Number.NaN;

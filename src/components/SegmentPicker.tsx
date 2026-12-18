@@ -262,7 +262,7 @@ export function SegmentPicker({ buffer, start, end, maxLength, disabled = false,
   const ticks = useMemo(() => {
     const candidates = [1, 2, 5, 10, 15, 30, 60];
     const stepSec = candidates.find((c) => span / c <= 8) ?? 120;
-    const out: number[] = [];
+    const out: Array<number> = [];
     for (let t = Math.ceil(view.from / stepSec) * stepSec; t <= view.to; t += stepSec) out.push(t);
     return out;
   }, [span, view.from, view.to]);

@@ -8,7 +8,7 @@ const MODEL_BINS = 1024;
 const SPLIT = 512;
 
 // Runs one Spleeter stem model: input/output are [2, splits, 512, 1024] magnitudes.
-export type StemRunner = (input: Float32Array, dims: number[]) => Promise<Float32Array>;
+export type StemRunner = (input: Float32Array, dims: Array<number>) => Promise<Float32Array>;
 
 // Spleeter 2-stem vocal extraction, following sherpa-onnx's reference
 // pipeline (scripts/spleeter/separate_onnx.py): both stem models predict

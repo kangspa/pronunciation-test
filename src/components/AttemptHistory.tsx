@@ -5,7 +5,7 @@ import { grade } from '../lib/scoring';
 
 interface Props {
   // null while loading.
-  attempts: Attempt[] | null;
+  attempts: Array<Attempt> | null;
   // The attempt just recorded on this page, already shown in full above the list.
   latestId: string | null;
   tag?: (a: Attempt) => string | null;

@@ -5,11 +5,11 @@ const MAX_SECONDS = 28;
 const MIN_SECONDS = 15;
 const PROBE_SECONDS = 0.1;
 
-export function splitAtPauses(audio: Float32Array, rate: number): [number, number][] {
+export function splitAtPauses(audio: Float32Array, rate: number): Array<[number, number]> {
   const max = Math.floor(MAX_SECONDS * rate);
   const min = Math.floor(MIN_SECONDS * rate);
   const probe = Math.floor(PROBE_SECONDS * rate);
-  const chunks: [number, number][] = [];
+  const chunks: Array<[number, number]> = [];
   let pos = 0;
   while (audio.length - pos > max) {
     let bestCut = pos + max;

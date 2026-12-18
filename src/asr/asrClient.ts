@@ -4,7 +4,7 @@ import type { ScoreOutput } from './whisperScorer';
 
 export type ModelState =
   | { status: 'idle' }
-  | { status: 'loading'; modelId: string; files: FileProgress[] }
+  | { status: 'loading'; modelId: string; files: Array<FileProgress> }
   | { status: 'ready'; modelId: string; device: string }
   | { status: 'error'; modelId: string; message: string };
 
@@ -89,7 +89,7 @@ class AsrClient {
   // Sends a request and resolves with its matching *-result payload.
   private request<T>(
     build: (requestId: number) => WorkerRequest,
-    transfer: Transferable[],
+    transfer: Array<Transferable>,
     onProgress?: RequestProgress,
   ): Promise<T> {
     const requestId = this.nextId++;

@@ -24,7 +24,7 @@ function open(): Promise<IDBDatabase> {
 // Runs `run` in one transaction over `stores` and resolves with the result of
 // the request it returns once the transaction has committed.
 export async function tx<T>(
-  stores: string | string[],
+  stores: string | Array<string>,
   mode: IDBTransactionMode,
   run: (t: IDBTransaction) => IDBRequest<T> | void,
 ): Promise<T> {

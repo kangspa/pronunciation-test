@@ -9,7 +9,7 @@ export interface AudioModel {
   sizeMB: number;
 }
 
-export const AUDIO_MODELS: AudioModel[] = [
+export const AUDIO_MODELS: Array<AudioModel> = [
   {
     id: 'vocals',
     label: 'Spleeter 보컬 (int8)',

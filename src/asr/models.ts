@@ -16,7 +16,7 @@ export interface ModelPreset {
 }
 
 // Sizes measured from the Hugging Face repos (onnx/ folder + tokenizer files).
-export const MODEL_PRESETS: ModelPreset[] = [
+export const MODEL_PRESETS: Array<ModelPreset> = [
   {
     id: 'whisper-tiny',
     label: 'Whisper Tiny',

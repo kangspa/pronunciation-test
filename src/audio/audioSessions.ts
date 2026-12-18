@@ -28,7 +28,7 @@ async function fetchModel(model: AudioModel, useCache: boolean, onProgress: Prog
   if (!res.ok || !res.body) throw new Error(`${model.label} 다운로드 실패 (${res.status})`);
   const total = Number(res.headers.get('content-length')) || model.sizeMB * 1e6;
   const reader = res.body.getReader();
-  const chunks: Uint8Array[] = [];
+  const chunks: Array<Uint8Array> = [];
   let loaded = 0;
   for (;;) {
     const { done, value } = await reader.read();
