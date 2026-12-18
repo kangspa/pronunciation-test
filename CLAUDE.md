@@ -27,7 +27,7 @@ General coding principles come from ~/.claude/CLAUDE.md; this file adds the stac
 | `DESIGN-AVOID.md` | Patterns this model tends to repeat and we avoid (unslop output) |
 
 When they conflict: the user's explicit request > `DESIGN.md` > `DESIGN-AVOID.md` > impeccable defaults.
-Until a file exists, follow the incumbent UI in `src/` and the tokens in `src/index.css`.
+Tokens in `src/index.css` mirror `DESIGN.md` (colors, `--radius-*`, `--text-*`). `.design-ref/` holds third-party references used to write `DESIGN.md`; it is gitignored because their license forbids republishing them, so never commit or quote it at length.
 
 ## Design workflow
 

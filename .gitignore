@@ -54,3 +54,6 @@ dist-ssr
 **/.impeccable/live/deferred-svelte-component-accepts.json
 **/.impeccable/live/*.png
 # impeccable-ignore-end
+
+# Third-party design references (license forbids republishing them in a public repo)
+.design-ref/
