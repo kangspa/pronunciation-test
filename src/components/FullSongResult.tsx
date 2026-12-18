@@ -170,7 +170,7 @@ export function FullSongResult({ attempt }: { attempt: Attempt }) {
         </p>
         <p className="muted small">
           원곡 {full.originalName} · 채점용 {full.takeName}
-          {full.takeHasAccompaniment ? ' (반주 분리)' : ' (무반주)'} · 분석 {(attempt.analysisMs / 60000).toFixed(1)}분 ·{' '}
+          {full.takeHasAccompaniment ? ' (반주 분리)' : ' (무반주)'} · 분석 {(attempt.analysisMs / 60_000).toFixed(1)}분 ·{' '}
           {new Date(attempt.createdAt).toLocaleString('ko-KR')}
         </p>
         {pron === undefined && (

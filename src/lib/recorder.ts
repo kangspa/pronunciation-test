@@ -1,4 +1,4 @@
-export const SAMPLE_RATE = 16000;
+export const SAMPLE_RATE = 16_000;
 // Default recording limit: one Whisper window. Song practice passes a longer
 // limit; audio past 30 s is split at pauses (audio/chunk.ts).
 export const MAX_SECONDS = 30;

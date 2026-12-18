@@ -1,5 +1,5 @@
-const SYLLABLE_BASE = 0xac00;
-const SYLLABLE_END = 0xd7a3;
+const SYLLABLE_BASE = 0xac_00;
+const SYLLABLE_END = 0xd7_a3;
 
 export interface Jamo {
   cho: number;
@@ -14,8 +14,8 @@ export function decompose(ch: string): Jamo | null {
   return { cho: Math.floor(idx / 588), jung: Math.floor((idx % 588) / 28), jong: idx % 28 };
 }
 
-const KATAKANA_FIRST = 0x30a1;
-const KATAKANA_LAST = 0x30f6;
+const KATAKANA_FIRST = 0x30_a1;
+const KATAKANA_LAST = 0x30_f6;
 
 // Folds spellings that sound the same: case, full-/half-width forms (NFKC),
 // and katakana vs hiragana (カ = か).

@@ -206,7 +206,7 @@ export class WhisperScorer {
   // Audio of any length; longer than one Whisper window is transcribed piecewise.
   async transcribe(audio16k: Float32Array, language: string, onChunk?: ChunkProgress): Promise<string> {
     const parts: string[] = [];
-    const chunks = splitAtPauses(audio16k, 16000);
+    const chunks = splitAtPauses(audio16k, 16_000);
     for (const [k, [s, e]] of chunks.entries()) {
       onChunk?.(k, chunks.length);
       const features = await this.featurize(audio16k.subarray(s, e));
@@ -223,7 +223,7 @@ export class WhisperScorer {
   // forced on its own window.
   async score(audio16k: Float32Array, targetText: string, language: string, onChunk?: ChunkProgress): Promise<ScoreOutput> {
     const t0 = performance.now();
-    const chunks = splitAtPauses(audio16k, 16000);
+    const chunks = splitAtPauses(audio16k, 16_000);
     const windows: { encoderOutputs: Tensor; prompt: number[]; heardIds: number[]; heardTimes?: number[]; startSeconds: number }[] = [];
     let encodeMs = 0;
     for (const [k, [s, e]] of chunks.entries()) {
@@ -232,7 +232,7 @@ export class WhisperScorer {
       const features = await this.featurize(audio16k.subarray(s, e));
       const encoderOutputs = await this.encode(features);
       encodeMs += performance.now() - ts;
-      windows.push({ encoderOutputs, startSeconds: s / 16000, ...(await this.decode(features, encoderOutputs, language, e - s)) });
+      windows.push({ encoderOutputs, startSeconds: s / 16_000, ...(await this.decode(features, encoderOutputs, language, e - s)) });
     }
     const t2 = performance.now();
 

@@ -1,4 +1,4 @@
-export const PITCH_RATE = 16000;
+export const PITCH_RATE = 16_000;
 // SwiftF0 hops 256 samples at 16 kHz.
 export const FRAME_SECONDS = 256 / PITCH_RATE;
 // Measured on a vocal mixed with a synthetic band: a 20 dB gate cut false

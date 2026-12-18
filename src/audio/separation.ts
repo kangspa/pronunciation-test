@@ -1,7 +1,7 @@
 import { istft, stft } from './fft';
 import type { Spectrogram } from './fft';
 
-export const SEPARATION_RATE = 44100;
+export const SEPARATION_RATE = 44_100;
 const N_FFT = 4096;
 const HOP = 1024;
 const MODEL_BINS = 1024;

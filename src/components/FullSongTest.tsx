@@ -135,7 +135,7 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
         takeVocals16k = (await asrClient.separate(t.left, t.right, saveModels, (l, a, b) => progress(`채점용 ${l}`, a, b))).vocals16k;
       } else {
         takeVocals16k = await decodeTo16k(take);
-        if (takeVocals16k.length / 16000 > MAX_SECONDS) throw new Error(`채점용 파일이 너무 길어요. ${MAX_SECONDS / 60}분 이하 파일을 사용해 주세요.`);
+        if (takeVocals16k.length / 16_000 > MAX_SECONDS) throw new Error(`채점용 파일이 너무 길어요. ${MAX_SECONDS / 60}분 이하 파일을 사용해 주세요.`);
       }
       const userTrack = await asrClient.pitch(
         takeVocals16k.slice(),

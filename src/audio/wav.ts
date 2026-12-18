@@ -20,7 +20,7 @@ export function encodeWav(samples: Float32Array, sampleRate: number): Blob {
   v.setUint32(40, samples.length * 2, true);
   for (let i = 0; i < samples.length; i++) {
     const s = Math.max(-1, Math.min(1, samples[i]));
-    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x80_00 : s * 0x7f_ff, true);
   }
   return new Blob([buf], { type: 'audio/wav' });
 }
