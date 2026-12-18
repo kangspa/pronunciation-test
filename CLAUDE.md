@@ -15,7 +15,7 @@ General coding principles come from ~/.claude/CLAUDE.md; this file adds the stac
 
 - Vite + React + TypeScript, npm. Models run in a Web Worker through transformers.js and onnxruntime-web (WASM, multi-threaded when cross-origin isolated).
 - Styling: plain CSS with CSS variables (`src/index.css` holds the tokens, `src/App.css` the components). Use what the project already uses; do not add another styling system.
-- Lint: oxlint (`.oxlintrc.json`, as in the Vite template, plus `react/exhaustive-deps`). Extra rule sets (Anti Slop or cloudflare/oxlint-config) run through the same `npm run lint`.
+- Lint: oxlint with `@cloudflare/oxlint-config` (`oxlint.config.ts`; type-aware through `tsrs`). Rules that failed at adoption are listed off in the config; each is enabled with its fixes or stays off with a reason. Do not turn rules off to make lint pass.
 - Hosting: Firebase Hosting, static `dist/` with COOP/COEP headers (`firebase.json`); `npm run deploy`.
 
 ## Design sources (read before any UI work)
