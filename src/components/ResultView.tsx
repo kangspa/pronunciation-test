@@ -117,7 +117,13 @@ export function ResultView({
   }
   const mistakes = findMistakes(analysis);
 
-  let index = -1;
+  // Index into analysis.chars of each word's first character.
+  const wordStarts: number[] = [];
+  let next = 0;
+  for (const w of analysis.words) {
+    wordStarts.push(next);
+    next += w.length;
+  }
   const detail: CharResult | null = selected !== null ? analysis.chars[selected] : null;
 
   return (
@@ -175,9 +181,8 @@ export function ResultView({
         ))}
         {analysis.words.map((word, wi) => (
           <div className="word" key={wi}>
-            {word.map((c) => {
-              index++;
-              const i = index;
+            {word.map((c, k) => {
+              const i = wordStarts[wi] + k;
               const mismatch = isMismatch(c);
               const timing = charTimingClass(charTiming?.[i]);
               return (
