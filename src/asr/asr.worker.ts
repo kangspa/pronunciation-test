@@ -76,10 +76,10 @@ async function load(req: Extract<WorkerRequest, { type: 'load' }>) {
     const proc = processor;
     scorer = new WhisperScorer(model, processor.tokenizer!, async (audio) => (await proc(audio)).input_features, !!preset.timestamps);
     post({ type: 'ready', modelId: preset.id, device: preset.device });
-  } catch (err) {
+  } catch (error) {
     model = null;
     scorer = null;
-    post({ type: 'load-error', modelId: preset.id, message: err instanceof Error ? err.message : String(err) });
+    post({ type: 'load-error', modelId: preset.id, message: error instanceof Error ? error.message : String(error) });
   }
 }
 
@@ -149,8 +149,8 @@ async function handle(req: WorkerRequest) {
     else if (req.type === 'transcribe') await transcribe(req);
     else if (req.type === 'separate') await separate(req);
     else await pitch(req);
-  } catch (err) {
-    post({ type: 'request-error', requestId: req.requestId, message: err instanceof Error ? err.message : String(err) });
+  } catch (error) {
+    post({ type: 'request-error', requestId: req.requestId, message: error instanceof Error ? error.message : String(error) });
   }
 }
 
@@ -158,5 +158,5 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
   const req = event.data;
   // handle() reports its own errors; the catch is a backstop so one
   // unexpected throw can't leave the queue rejected and every later request unanswered.
-  queue = queue.then(() => handle(req)).catch((err) => console.error('ASR worker task failed', err));
+  queue = queue.then(() => handle(req)).catch((error) => console.error('ASR worker task failed', error));
 };

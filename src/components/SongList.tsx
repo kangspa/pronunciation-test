@@ -21,8 +21,8 @@ export function SongList() {
       .then((s) => {
         if (!cancelled) setSongs(s);
       })
-      .catch((err: unknown) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      .catch((error_: unknown) => {
+        if (!cancelled) setError(error_ instanceof Error ? error_.message : String(error_));
       });
     return () => {
       cancelled = true;
@@ -33,8 +33,8 @@ export function SongList() {
     if (!window.confirm(`「${song.title}」을(를) 삭제할까요?`)) return;
     try {
       await deleteSong(song.id);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : String(error_));
     }
     setVersion((v) => v + 1);
   };

@@ -86,8 +86,8 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
     setActionError(null);
     try {
       await action();
-    } catch (err) {
-      setActionError(err instanceof Error ? err.message : String(err));
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : String(error));
     } finally {
       await refresh().catch(() => {});
       setBusy(null);

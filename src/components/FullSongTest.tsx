@@ -163,9 +163,9 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
       setLyrics(uploadedLyrics || text);
       setAnalysed(true);
       setStep({ kind: 'review' });
-    } catch (err) {
+    } catch (error_) {
       if (!mounted.current) return;
-      setError(err instanceof Error ? err.message : String(err));
+      setError(error_ instanceof Error ? error_.message : String(error_));
       setStep({ kind: 'input' });
     }
   };
@@ -240,9 +240,9 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
         saved = false;
       });
       if (mounted.current) setStep({ kind: 'done', attempt, saved });
-    } catch (err) {
+    } catch (error_) {
       if (!mounted.current) return;
-      setError(err instanceof Error ? err.message : String(err));
+      setError(error_ instanceof Error ? error_.message : String(error_));
       setStep({ kind: 'review' });
     }
   };

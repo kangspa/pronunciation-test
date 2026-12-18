@@ -176,8 +176,8 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
       try {
         const userPitch = await asrClient.pitch(speech.slice(), PITCH_GATE_DB, saveModels);
         pitch = comparePitch({ midi: ref, frameSeconds: song.frameSeconds }, userPitch, song.key);
-      } catch (err) {
-        if (runMode !== 'pronunciation') throw err;
+      } catch (error) {
+        if (runMode !== 'pronunciation') throw error;
       }
       let charTiming: number[] | undefined;
       let songNow = song;
@@ -228,8 +228,8 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
         setLatestId(attempt.id);
         setPhase({ kind: 'done', outcome: attempt });
       }
-    } catch (err) {
-      if (recorder.isMounted()) setPhase({ kind: 'error', message: err instanceof Error ? err.message : String(err) });
+    } catch (error) {
+      if (recorder.isMounted()) setPhase({ kind: 'error', message: error instanceof Error ? error.message : String(error) });
     }
   };
 
@@ -249,8 +249,8 @@ export function SongPractice({ songId, modelState, selectedModelId, saveModels, 
           void player.play().catch(() => {});
         }
       }
-    } catch (err) {
-      if (recorder.isMounted()) setPhase({ kind: 'error', message: micErrorMessage(err) });
+    } catch (error) {
+      if (recorder.isMounted()) setPhase({ kind: 'error', message: micErrorMessage(error) });
     }
   };
 

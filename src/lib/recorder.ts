@@ -42,10 +42,10 @@ export async function startRecording(): Promise<ActiveRecording> {
     analyser.fftSize = 1024;
     meterCtx.createMediaStreamSource(stream).connect(analyser);
     recorder.start();
-  } catch (err) {
+  } catch (error) {
     // Don't leave the mic on if setup fails after permission was granted.
     release();
-    throw err;
+    throw error;
   }
   const buf = new Float32Array(analyser.fftSize);
 
@@ -66,8 +66,8 @@ export async function startRecording(): Promise<ActiveRecording> {
           return;
         }
         resolve({ samples, url: URL.createObjectURL(blob), seconds: samples.length / SAMPLE_RATE });
-      } catch (err) {
-        reject(err);
+      } catch (error) {
+        reject(error);
       }
     };
     recorder.onerror = () => {

@@ -76,8 +76,8 @@ export function TwisterPanel({ twister, modelState, selectedModelId, onLoadModel
         setLatestId(attempt.id);
         setPhase({ kind: 'done', analysis, ms });
       }
-    } catch (err) {
-      if (recorder.isMounted()) setPhase({ kind: 'error', message: err instanceof Error ? err.message : String(err) });
+    } catch (error) {
+      if (recorder.isMounted()) setPhase({ kind: 'error', message: error instanceof Error ? error.message : String(error) });
     }
   };
 
@@ -88,8 +88,8 @@ export function TwisterPanel({ twister, modelState, selectedModelId, onLoadModel
   const start = async () => {
     try {
       if (await recorder.start()) setPhase({ kind: 'idle' });
-    } catch (err) {
-      if (recorder.isMounted()) setPhase({ kind: 'error', message: micErrorMessage(err) });
+    } catch (error) {
+      if (recorder.isMounted()) setPhase({ kind: 'error', message: micErrorMessage(error) });
     }
   };
 

@@ -65,8 +65,8 @@ function DataManager({ onBestReset }: { onBestReset: () => void }) {
     setError(null);
     try {
       await action();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch (error_) {
+      setError(error_ instanceof Error ? error_.message : String(error_));
     } finally {
       await refresh();
       setBusy(false);

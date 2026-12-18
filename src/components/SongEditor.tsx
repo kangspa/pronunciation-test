@@ -138,9 +138,9 @@ export function SongEditor({ modelState, saveModels }: Props) {
       });
       setLyrics(text);
       setStep({ kind: 'review' });
-    } catch (err) {
+    } catch (error_) {
       if (!mountedRef.current) return;
-      setError(err instanceof Error ? err.message : String(err));
+      setError(error_ instanceof Error ? error_.message : String(error_));
       setStep({ kind: 'pick' });
     }
   };
@@ -153,8 +153,8 @@ export function SongEditor({ modelState, saveModels }: Props) {
         if (mountedRef.current) setStep({ kind: 'working', label, percent: total > 1 ? (loaded / total) * 100 : null });
       });
       if (mountedRef.current) setLyrics(text);
-    } catch (err) {
-      if (mountedRef.current) setError(err instanceof Error ? err.message : String(err));
+    } catch (error_) {
+      if (mountedRef.current) setError(error_ instanceof Error ? error_.message : String(error_));
     } finally {
       if (mountedRef.current) setStep({ kind: 'review' });
     }
@@ -179,8 +179,8 @@ export function SongEditor({ modelState, saveModels }: Props) {
         vocals: draft.vocals,
       });
       window.location.hash = `#/s/${id}`;
-    } catch (err) {
-      setError(`저장하지 못했어요: ${err instanceof Error ? err.message : String(err)}`);
+    } catch (error_) {
+      setError(`저장하지 못했어요: ${error_ instanceof Error ? error_.message : String(error_)}`);
     }
   };
 
