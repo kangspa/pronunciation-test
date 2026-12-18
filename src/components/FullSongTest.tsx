@@ -103,6 +103,8 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
     mounted.current = true;
     return () => {
       mounted.current = false;
+      // Leaving mid-review: the original's score is never coming.
+      asrClient.release();
     };
   }, []);
   useWakeLock(step.kind === 'working');
@@ -147,7 +149,8 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
       let text = '';
       if (whisperReady) {
         progress('원곡 가사 인식 중');
-        text = await asrClient.transcribe(origVocals16k.slice(), language, (l, a, b) => progress(`원곡 ${l}`, a, b));
+        // Kept in the worker so scoring the original after the lyrics review skips a second decode.
+        text = await asrClient.transcribe(origVocals16k.slice(), language, (l, a, b) => progress(`원곡 ${l}`, a, b), true);
       }
       if (!mounted.current) return;
       prepared.current = {
@@ -248,6 +251,7 @@ export function FullSongTest({ modelState, selectedModelId, saveModels, onLoadMo
   };
 
   const reset = () => {
+    asrClient.release();
     prepared.current = null;
     setAnalysed(false);
     setStep({ kind: 'input' });

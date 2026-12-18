@@ -122,8 +122,15 @@ class AsrClient {
     return this.request((requestId) => ({ type: 'score', requestId, audio, target, language }), [audio.buffer], onProgress);
   }
 
-  transcribe(audio: Float32Array, language: string, onProgress?: RequestProgress): Promise<string> {
-    return this.request((requestId) => ({ type: 'transcribe', requestId, audio, language }), [audio.buffer], onProgress);
+  // keep: the same audio will be scored next, so the worker holds on to the
+  // decoding (tens of MB for a whole song) until that score or release().
+  transcribe(audio: Float32Array, language: string, onProgress?: RequestProgress, keep = false): Promise<string> {
+    return this.request((requestId) => ({ type: 'transcribe', requestId, audio, language, keep }), [audio.buffer], onProgress);
+  }
+
+  release() {
+    const req: WorkerRequest = { type: 'release' };
+    this.worker?.postMessage(req);
   }
 
   separate(left: Float32Array, right: Float32Array, useCache: boolean, onProgress?: RequestProgress): Promise<SeparateResult> {

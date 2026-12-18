@@ -4,7 +4,10 @@ import type { ScoreOutput } from './whisperScorer';
 export type WorkerRequest =
   | { type: 'load'; preset: ModelPreset; useCache: boolean }
   | { type: 'score'; requestId: number; audio: Float32Array; target: string; language: string }
-  | { type: 'transcribe'; requestId: number; audio: Float32Array; language: string }
+  // keep: hold the decoded windows for one later score of the same audio.
+  | { type: 'transcribe'; requestId: number; audio: Float32Array; language: string; keep: boolean }
+  // Drops windows kept by a transcribe, when that score is no longer coming.
+  | { type: 'release' }
   // Stereo segment at 44.1 kHz.
   | { type: 'separate'; requestId: number; left: Float32Array; right: Float32Array; useCache: boolean }
   | { type: 'pitch'; requestId: number; audio: Float32Array; gateDb: number; useCache: boolean };

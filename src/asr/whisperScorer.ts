@@ -239,13 +239,17 @@ export class WhisperScorer {
   }
 
   // Audio of any length; longer than one Whisper window is transcribed piecewise.
-  // The decoded windows are kept for one later score() of the same audio.
-  async transcribe(audio16k: Float32Array, language: string, onChunk?: ChunkProgress): Promise<string> {
+  // With keep, the decoded windows are held for one later score() of the same audio.
+  async transcribe(audio16k: Float32Array, language: string, onChunk?: ChunkProgress, keep = false): Promise<string> {
     // Drop the previous result first so two sets of encoder outputs are never held at once.
     this.kept = null;
     const { windows } = await this.decodeWindows(audio16k, language, onChunk);
-    this.kept = { audio: audio16k, language, windows };
+    if (keep) this.kept = { audio: audio16k, language, windows };
     return this.heardText(windows);
+  }
+
+  release() {
+    this.kept = null;
   }
 
   // The windows from the last transcribe(), if it was of exactly this audio

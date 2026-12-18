@@ -112,7 +112,7 @@ async function score(req: RequestOf<'score'>) {
 }
 
 async function transcribe(req: RequestOf<'transcribe'>) {
-  const text = await requireWhisper().transcribe(req.audio, req.language, chunkLabel(req.requestId, '가사 인식 중'));
+  const text = await requireWhisper().transcribe(req.audio, req.language, chunkLabel(req.requestId, '가사 인식 중'), req.keep);
   post({ type: 'transcribe-result', requestId: req.requestId, text });
 }
 
@@ -156,6 +156,7 @@ async function pitch(req: RequestOf<'pitch'>) {
 
 async function handle(req: WorkerRequest) {
   if (req.type === 'load') return load(req);
+  if (req.type === 'release') return scorer?.release();
   try {
     if (req.type === 'score') await score(req);
     else if (req.type === 'transcribe') await transcribe(req);
