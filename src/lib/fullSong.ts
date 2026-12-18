@@ -32,13 +32,13 @@ const LRC_META = /^\[[a-z]+:.*\]$/i;
 // and metadata removed, blank lines collapsed.
 export function cleanLyrics(text: string): string {
   return text
-    .replace(/\r\n?/g, '\n')
+    .replaceAll(/\r\n?/g, '\n')
     .split('\n')
     .map((l) => l.trim())
     .filter((l) => !LRC_META.test(l))
-    .map((l) => l.replace(LRC_TIME, '').trim())
+    .map((l) => l.replaceAll(LRC_TIME, '').trim())
     .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
+    .replaceAll(/\n{3,}/g, '\n\n')
     .trim();
 }
 
