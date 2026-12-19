@@ -184,7 +184,7 @@ export function ModelManager({ settings, modelState, onLoad, onChangeSettings }:
               </div>
               <div className="model-actions">
                 {isReady ? (
-                  <span className="tag tag-ok">사용 중</span>
+                  <span className="model-in-use">사용 중</span>
                 ) : (
                   <button type="button"
                     className="button button-primary"

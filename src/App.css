@@ -781,7 +781,30 @@
 
 .model-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
+}
+
+/* Sits where the load button was, so it gets the button's height and stays
+   distinct from the "저장됨" tag. */
+.model-in-use {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--ink-bright);
+  font-size: var(--text-label);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.model-in-use::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--signal);
 }
 
 .danger-zone {
