@@ -74,6 +74,16 @@ export const MODEL_PRESETS: Array<ModelPreset> = [
     sizeMB: 568,
     description: '가장 정확하지만 WebGPU 지원 브라우저와 넉넉한 GPU 메모리가 필요해요. (실험적)',
   },
+  {
+    id: 'whisper-large-v3-turbo-timestamped',
+    label: 'Whisper Large v3 Turbo + 단어 타이밍',
+    repo: 'onnx-community/whisper-large-v3-turbo_timestamped',
+    device: 'webgpu',
+    dtype: { encoder_model: 'q4f16', decoder_model_merged: 'q4f16' },
+    sizeMB: 568,
+    description: 'Large v3 Turbo에 단어 타이밍을 더했어요. WebGPU와 넉넉한 GPU 메모리가 필요해요. (실험적)',
+    timestamps: true,
+  },
 ];
 
 export const DEFAULT_MODEL_ID = 'whisper-small';
